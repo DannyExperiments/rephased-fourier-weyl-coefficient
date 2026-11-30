@@ -1,0 +1,1 @@
+'FourierBands.separated' depends on axioms: [propext, Quot.sound]

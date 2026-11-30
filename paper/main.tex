@@ -1,0 +1,93 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88> cmbx10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<5><6><7><8> cmmi8 <9> cmmi9 <10><10.95><12><14.4><17.28><20.74><24.88> cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<5><6><7><8> cmsy8 <9> cmsy9 <10><10.95><12><14.4><17.28><20.74><24.88> cmsy10}{}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\title{A compactly supported Fourier--Weyl coefficient outside the Fourier algebra}
+\date{30 November 2026}
+\begin{document}
+\begin{abstract}Can compact support of a trace-class coefficient force an integrable symplectic transform for every admitted multiplier? A continuous even change of phase gives a rank-one counterexample on the circle times the integers.\end{abstract}
+\maketitle
+\section{The multiplier matters}
+Fulsche and Galke \cite[Question 3]{source} ask how far the Euclidean
+canonical implication from compact coefficient support to integrable
+symplectic transform extends. On $\Xi=\mathbb T\times\mathbb Z$ we
+change the multiplier by a continuous even coboundary. Haar measure on
+the circle has mass one. We exhibit a rank-one orthogonal projection
+for which the implication fails.
+\section{A unimodular phase outside the Fourier algebra}
+Put $z=e^{2\pi ix}$ and start with $P_0=Q_0=1$. Recursively set
+\[
+ P_{j+1}=P_j+z^{2^j}Q_j,\qquad Q_{j+1}=P_j-z^{2^j}Q_j .
+\]
+The blocks have disjoint exponents, giving coefficients $\pm1$ on
+$0,\dots,2^j-1$. The parallelogram identity gives
+$|P_j|^2+|Q_j|^2=2^{j+1}$. Define
+\[
+ h_0(x)=\sum_{k\ge1}4^{-k}\operatorname{Re}(z^{4^k}P_{2k}(z)),
+ \qquad h=(h_0-h_0(0))/16 .
+\]
+The terms have uniform norms at most $\sqrt2\,2^{-k}$; hence $h$ is
+continuous, even, real and bounded in absolute value by $1/4$.
+Each block and its reflection have total absolute Fourier mass one,
+and these bands do not overlap. Thus the Fourier coefficients of $h$
+are not summable. Set $a=\sqrt{1-h^2}+ih$. This is even, unimodular
+and $a(0)=1$. Neither $a$ nor $\bar a$ has summable Fourier
+coefficients, since taking the imaginary part preserves absolute
+summability.
+\section{A rank-one test}
+On $L^2(\mathbb T)$ define $U_{x,k}v(t)=a(x)e^{2\pi ikt}v(t-x)$.
+Its continuous normalized multiplier at $(x,k),(y,l)$ is
+$a(x)a(y)a(x+y)^{-1}e^{-2\pi ilx}$ and is invariant under simultaneous
+negation. The commutator is $e^{2\pi i(ky-lx)}$, which identifies
+$\Xi$ with its dual. Rephasing does not affect irreducibility:
+an operator commuting with translations is diagonal in the Fourier
+basis, and commuting with the index-one modulation makes the diagonal
+constant. Strong continuity follows from continuity of translations
+and discreteness of $\mathbb Z$.
+For the projection onto the constant unit vector, the Fourier--Weyl
+coefficient equals $\bar a(x)\mathbf 1_{\{k=0\}}$. Its support is
+compact and its squared norm integrates to one, also verifying square
+integrability. Its symplectic Fourier transform is constant in $y$
+and has absolute values $|\widehat{\bar a}(l)|$ in the integer index
+(up to reflection under the opposite transform convention). The latter
+have infinite sum. This proves the counterexample.
+\section{The canonical product contrast}
+The supplement gives a positive proof for canonical multipliers on
+$G\times\widehat G$. Here is the mechanism. Products of two trace-class
+coefficients, one conjugated, belong to the Fourier algebra: for rank-one
+operators they are coefficients of the conjugation representation
+on Hilbert--Schmidt operators. The Fourier--Weyl isometry intertwines
+this representation with character multiplication. A product of two
+$L^2$ functions is in $L^1$; trace-norm decomposition extends the
+estimate to trace class. Write $G=\mathbb R^n\times G_0$ with $G_0$
+having a compact open subgroup $K$. A Gaussian times the normalized
+indicator of $K$ gives a coefficient nonvanishing on
+$\mathbb R^{2n}\times(K\times K^\perp)$ and zero off it. Its translates
+cover compact support by finitely many cosets. On each, divide a smooth
+Euclidean cutoff by the conjugated nonzero coefficient; the result is
+a smooth compactly supported Euclidean function times a modulated coset
+indicator, hence in the Fourier algebra. More explicitly, take a smooth cutoff $\chi$ equal to one on the compact
+Euclidean projection of the support. For each intersecting coset $C_j$,
+let $g_j$ denote the chosen translated coefficient. Extend
+$q_j=\chi\mathbf 1_{C_j}/\overline{g_j}$ by zero off this coset.
+Its totally disconnected factor is a character times a coset indicator.
+For the coefficient $f$ being tested one then has
+$f=\sum_j q_j(f\overline{g_j})$. The resulting finite partition
+recovers the given coefficient in the Fourier algebra, which yields
+integrability of its transform. This argument uses the canonical phase
+in the construction of the cutoff.
+
+\section*{Verification and disclosure}
+The proof and prior-work comparison were reviewed internally with AI assistance.
+The accompanying Lean file verifies disjointness of all positive-frequency blocks. The finite checks are diagnostics.
+The paper has not undergone external peer review.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

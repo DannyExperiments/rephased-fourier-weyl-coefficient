@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Use this metadata to cite the release."
+title: "A compactly supported Fourier\u2013Weyl coefficient outside the Fourier algebra"
+type: software
+authors:
+  - name: DannyExperiments
+repository-code: "https://github.com/DannyExperiments/rephased-fourier-weyl-coefficient"
+preferred-citation:
+  type: article
+  title: "A compactly supported Fourier\u2013Weyl coefficient outside the Fourier algebra"
+  authors:
+    - name: DannyExperiments

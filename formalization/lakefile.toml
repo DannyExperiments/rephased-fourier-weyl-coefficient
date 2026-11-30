@@ -1,0 +1,5 @@
+name = "rephased_fourier_weyl_coefficient"
+version = "1.0.0"
+defaultTargets = ["Supporting"]
+[[lean_lib]]
+name = "Supporting"
